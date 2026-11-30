@@ -120,6 +120,27 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
 .tint { background: var(--ivory-2); }
 
 .section { padding: var(--section) 0; }
+/* Divider between two light sections that sit back to back: a fine hairline
+   with a short oxblood rule at its centre (the same mark as the About page's
+   chapter rule). The sections either side give up half their padding so the
+   page doesn't open up into an empty gap. */
+.section:has(+ .section-divider) { padding-bottom: calc(var(--section) / 2); }
+.section-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line) 18%, var(--line) 82%, transparent);
+  background-clip: content-box;
+}
+.section-divider span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 2px;
+  background: var(--oxblood);
+  transform: translate(-50%, -50%);
+}
+.section--after-divider { padding-top: calc(var(--section) / 2); }
 .section-head { max-width: 640px; margin-bottom: clamp(36px, 5vw, 56px); }
 .section-head--center { margin-left: auto; margin-right: auto; text-align: center; }
 
