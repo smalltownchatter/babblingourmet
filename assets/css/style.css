@@ -632,3 +632,74 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
   .brand__logo { height: 54px; }
 }
 .img--bottom img { object-position: 50% 82%; }
+
+/* About: one continuous story ---------------------------------------------
+   A single reading column on ivory. Chapters are marked by headings and a
+   small rule, not by new blocks, and photographs sit inside the flow. */
+
+.story { padding-bottom: var(--section); }
+.story__open {
+  text-align: center;
+  padding: clamp(48px, 7vw, 96px) 0 clamp(150px, 20vw, 260px);
+}
+.story__open h1 { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 14em; margin: 0 auto clamp(36px, 5vw, 56px); }
+.story__portrait {
+  margin: calc(clamp(150px, 20vw, 260px) * -1 + 8px) auto 0;
+  width: min(440px, calc(100% - 2 * var(--gutter)));
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -30px rgba(35, 27, 22, 0.55);
+}
+.story__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+
+.story__text {
+  max-width: calc(660px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.story__portrait + .story__text { margin-top: clamp(44px, 6vw, 72px); }
+.story__text .lead { font-size: 1.3rem; }
+.story__dropcap::first-letter {
+  float: left;
+  font-family: var(--serif);
+  font-size: 4.4em;
+  line-height: 0.82;
+  padding: 0.06em 0.1em 0 0;
+  color: var(--oxblood);
+}
+.story__chapter {
+  font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+  margin: clamp(52px, 7vw, 80px) 0 0.6em;
+}
+.story__chapter::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 1px;
+  background: var(--oxblood);
+  margin-bottom: 1.1rem;
+}
+
+.story__wide {
+  margin: clamp(36px, 5vw, 60px) auto;
+  max-width: calc(980px + 2 * var(--gutter));
+  padding: 0 var(--gutter);
+}
+.story__wide img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.story__wide--full { max-width: none; padding: 0; margin-top: clamp(56px, 8vw, 96px); }
+.story__wide--full img { aspect-ratio: 21 / 9; max-height: 640px; }
+
+.story__inset {
+  float: right;
+  width: 42%;
+  margin: 0.4rem calc(clamp(0px, 8vw, 120px) * -1) 1.2rem clamp(24px, 3.5vw, 44px);
+  shape-margin: 1rem;
+}
+.story__inset img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.story__chapter { clear: both; }
+
+@media (max-width: 700px) {
+  .story__inset { float: none; width: 100%; margin: 0 0 1.4rem; }
+  .story__inset img { aspect-ratio: 4 / 3; }
+  .story__wide--full img { aspect-ratio: 3 / 2; }
+}
