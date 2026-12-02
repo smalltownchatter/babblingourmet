@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Our Food and Sample Menus | The Babbling Gourmet</title>
-  <meta name="description" content="Custom menus cooked from scratch by Chef Andi Marcus, with flavours from around the world. See sample plated, family-style and lunch menus.">
+  <meta name="description" content="Custom menus cooked from scratch by Chef Andi Marcus, with flavours from around the world. See sample Asian fusion, Italian, Greek, French and corporate dinner menus.">
   <meta name="theme-color" content="#231b16">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,26 +72,166 @@
           <p>Imagine having the menu of your dreams created for you without limitations. Using only fresh and locally-sourced ingredients. Andi creates a customized menu for you both 100% from scratch and authentically made. Past clients have enjoyed feasts designed around Middle Eastern, German, Indian, Chinese and Polish culinary traditions; to name a few. Mix and match from our existing sample menus or start from scratch!</p>
           <p></p><sub>*</sub>Famous for the "appie round" and our grazing boards!<sub>*</sub></p>
         </div>
-        <div class="menus">
-          <article class="menu-card reveal">
-            <h3>An evening worth lingering over</h3>
-            <p class="menu-card__intro">A plated dinner for a celebration at home or the farmhouse.</p>
-            <dl><dt><span class="label">To begin</span></dt><dd>Truffled mushroom crostini</dd><dt><span class="label">First course</span></dt><dd>Roasted beet salad with goat cheese, tender greens and citrus dressing</dd><dt><span class="label">Main course</span></dt><dd>Herb-roasted chicken with white wine cream sauce, potato gratin and seasonal vegetables</dd><dt><span class="label">Dessert</span></dt><dd>Lemon posset with berries and shortbread</dd></dl>
+        <div class="menu-book reveal">
+          <div class="menu-tabs" role="tablist" aria-label="Sample menus">
+            <button class="menu-tab" role="tab" id="tab-asian" aria-controls="menu-asian" aria-selected="true">Asian Fusion</button>
+            <button class="menu-tab" role="tab" id="tab-valley" aria-controls="menu-valley" aria-selected="false" tabindex="-1">Valley Friendly</button>
+            <button class="menu-tab" role="tab" id="tab-italia" aria-controls="menu-italia" aria-selected="false" tabindex="-1">Viva Italia</button>
+            <button class="menu-tab" role="tab" id="tab-greek" aria-controls="menu-greek" aria-selected="false" tabindex="-1">Greek</button>
+            <button class="menu-tab" role="tab" id="tab-paris" aria-controls="menu-paris" aria-selected="false" tabindex="-1">Midnight in Paris</button>
+          </div>
+
+          <article class="menu" id="menu-asian" role="tabpanel" aria-labelledby="tab-asian">
+            <header class="menu__head">
+              <h3>Asian Fusion</h3>
+            </header>
+            <section class="menu__course">
+              <h4>Appetizers</h4>
+              <p class="menu__dish">Asian-themed grazing boards loaded with assorted wontons, beef &amp; shrimp rice rolls, mini bao sliders and dumplings with dipping sauces</p>
+            </section>
+            <section class="menu__course">
+              <h4>Mains &amp; Sides</h4>
+              <p class="menu__dish">Crispy cashew fried rice</p>
+              <p class="menu__dish">General Tsao chicken</p>
+              <p class="menu__dish">Hoisin beef &amp; greens</p>
+              <p class="menu__dish">Peanut and crispy pork rice noodles</p>
+              <p class="menu__dish">Stir-fried vegetables</p>
+            </section>
+            <section class="menu__course">
+              <h4>Dessert</h4>
+              <p class="menu__dish">Toblerone cake</p>
+            </section>
           </article>
-          <article class="menu-card reveal">
-            <h3>A generous dinner to share</h3>
-            <p class="menu-card__intro">A family-style menu for a cottage gathering or an evening at the farmhouse.</p>
-            <dl><dt><span class="label">To begin</span></dt><dd>Creamy leek on crisp wontons</dd><dt><span class="label">For the table</span></dt><dd>Slow-roasted beef with pan jus, roasted garlic mashed potatoes, seasonal vegetables, green salad and freshly baked bread</dd><dt><span class="label">Dessert</span></dt><dd>Seasonal fruit crumble with vanilla cream</dd></dl>
+
+          <article class="menu" id="menu-valley" role="tabpanel" aria-labelledby="tab-valley">
+            <header class="menu__head">
+              <h3>Valley Friendly</h3>
+              <p class="menu__sub">Corporate dinner options</p>
+              <p class="menu__price">$65 per person</p>
+            </header>
+            <section class="menu__course">
+              <h4>To Begin</h4>
+              <p class="menu__dish">An assortment of passed crostini topped with bruschetta, truffled mushroom pâté &amp; brie with chokecherry and fig jelly</p>
+            </section>
+            <section class="menu__course">
+              <h4>Salad Options</h4>
+              <p class="menu__dish">Chopped Greek with pita croutons, imported feta</p>
+              <p class="menu__dish">Classic garlic Caesar, maple bacon, focaccia crisps</p>
+              <p class="menu__dish">Leafy greens, classic vinaigrette</p>
+            </section>
+            <section class="menu__course">
+              <h4>Homemade Bread Options</h4>
+              <p class="menu__dish">Classic white dinner rolls</p>
+              <p class="menu__dish">Brioche with honey butter</p>
+              <p class="menu__dish">Bread board with assorted rolls &amp; sourdough</p>
+              <p class="menu__note">Whipped butter on the side</p>
+            </section>
+            <section class="menu__course">
+              <h4>Protein Options<span>Choose 2</span></h4>
+              <p class="menu__dish">Chicken filets in a white wine &amp; rosemary cream sauce</p>
+              <p class="menu__dish">Top sirloin, cabernet gravy, horseradish cream</p>
+              <p class="menu__dish">Boeuf bourguignon, chimichurri on the side</p>
+              <p class="menu__dish">Pork schnitzel, hunter sauce</p>
+            </section>
+            <section class="menu__course">
+              <h4>Side Options<span>Choose 2</span></h4>
+              <p class="menu__dish">Buttermilk mashed potatoes, chives</p>
+              <p class="menu__dish">Parisian scalloped potatoes, garlic cream</p>
+              <p class="menu__dish">Fried rice with snap peas</p>
+              <p class="menu__dish">Seasonal vegetable stir-fry</p>
+              <p class="menu__dish">Lemon &amp; thyme carrots</p>
+            </section>
+            <section class="menu__course">
+              <h4>Dessert</h4>
+              <p class="menu__dish">Chocolate trifle</p>
+            </section>
           </article>
-          <article class="menu-card reveal">
-            <h3>A table full of warming spices</h3>
-            <p class="menu-card__intro">A shared dinner inspired by Indian flavours.</p>
-            <dl><dt><span class="label">To begin</span></dt><dd>Vegetable pakoras with chutneys</dd><dt><span class="label">For the table</span></dt><dd>Butter chicken, chickpea and spinach curry, fragrant basmati rice, cucumber raita and warm naan</dd><dt><span class="label">Dessert</span></dt><dd>Cardamom panna cotta with mango</dd></dl>
+
+          <article class="menu" id="menu-italia" role="tabpanel" aria-labelledby="tab-italia">
+            <header class="menu__head">
+              <h3>Viva Italia</h3>
+            </header>
+            <section class="menu__course">
+              <h4>Appetizers</h4>
+              <p class="menu__dish">Heirloom tomato bruschetta, fresh mozzarella, basil pesto</p>
+              <p class="menu__dish">Truffled mushroom arancini, garlic aioli</p>
+              <p class="menu__dish">Focaccia, balsamic &amp; oil, warmed olives</p>
+            </section>
+            <section class="menu__course">
+              <h4>Primo · Pasta</h4>
+              <p class="menu__dish">Rigatoni all’Amatriciana</p>
+              <p class="menu__desc">A classic Roman pasta dish melding the richness of guanciale (Italian cured pork), the brightness of fresh tomato and the saltiness of Pecorino. Served with crusty Italian bread.</p>
+            </section>
+            <section class="menu__course">
+              <h4>Secondo</h4>
+              <p class="menu__dish">Tuscan beef stew Peposo</p>
+              <p class="menu__desc">An authentic Italian stew slow cooked in Chianti, garlic and black pepper</p>
+              <p class="menu__dish">Chicken cutlets, lemon &amp; caper sauce</p>
+              <p class="menu__dish">Caesar &amp; Caprese salads</p>
+              <p class="menu__dish">Creamy polenta, rosemary potatoes, broccoli rabe</p>
+            </section>
+            <section class="menu__course">
+              <h4>Dolce</h4>
+              <p class="menu__dish">Sticky toffee cake with espresso caramel sauce, whipped cream</p>
+            </section>
           </article>
-          <article class="menu-card reveal">
-            <h3>A lunch to bring everyone together</h3>
-            <p class="menu-card__intro">A menu for a seminar, team gathering or intimate corporate event.</p>
-            <dl><dt><span class="label">Main</span></dt><dd>Lemon and herb chicken</dd><dt><span class="label">Alongside</span></dt><dd>Roasted vegetable and lentil salad, seasonal greens with vinaigrette and fresh bread</dd><dt><span class="label">To finish</span></dt><dd>A selection of small sweets</dd></dl>
+
+          <article class="menu" id="menu-greek" role="tabpanel" aria-labelledby="tab-greek">
+            <header class="menu__head">
+              <h3>Greek Menu</h3>
+            </header>
+            <section class="menu__course">
+              <h4>Cocktail Bites</h4>
+              <p class="menu__dish">“Saganaki” on crispy pita chip, brandied-honey drizzle, parsley</p>
+              <p class="menu__dish">Warm Greek olive “tapenade” crostini, balsamic glaze</p>
+              <p class="menu__dish">Minced lamb &amp; rice “pilafi”, crispy wonton, tzatziki “crema”</p>
+            </section>
+            <section class="menu__course">
+              <h4>Buffet Dinner</h4>
+              <p class="menu__dish">Greek Salad</p>
+              <p class="menu__desc">Chopped tomatoes, red onions, kalamata olives, cucumber, imported feta</p>
+              <p class="menu__dish">Psomi Board</p>
+              <p class="menu__desc">An assortment of freshly baked pita, horiatiko &amp; lagana. Butter, olive oil &amp; tzatziki on the side</p>
+              <p class="menu__dish">Patates Lemonates</p>
+              <p class="menu__desc">Baked lemon and olive oil-infused potato wedges, parsley</p>
+              <p class="menu__dish">Pork Souvlaki</p>
+              <p class="menu__desc">Lemon and oregano-infused pork tenderloin cubes, grilled</p>
+              <p class="menu__dish">Stifado <abbr class="menu__tag" title="Gluten free">GF</abbr></p>
+              <p class="menu__desc">A comforting and aromatic beef stew loaded with sweet shallots, hints of cinnamon &amp; cloves</p>
+            </section>
+            <section class="menu__course">
+              <h4>Dessert</h4>
+              <p class="menu__dish">Toblerone cake</p>
+            </section>
+          </article>
+
+          <article class="menu" id="menu-paris" role="tabpanel" aria-labelledby="tab-paris">
+            <header class="menu__head">
+              <h3>Midnight in Paris</h3>
+              <p class="menu__sub">A culinary journey through France</p>
+            </header>
+            <section class="menu__course">
+              <h4>Hors d’Oeuvres</h4>
+              <p class="menu__dish">Mushroom duxelles, garlic crostini, fresh thyme</p>
+              <p class="menu__dish">Brie and walnut wontons, fig compote</p>
+              <p class="menu__dish">Mini “steak frites” Yorkshires, sweet horseradish cream</p>
+            </section>
+            <section class="menu__course">
+              <h4>Salad &amp; Sides</h4>
+              <p class="menu__dish">Chopped greens, shredded carrot, lardons and dill-marinated cucumbers, red wine vinaigrette</p>
+              <p class="menu__dish">Creamy potatoes “gratin dauphinois”</p>
+              <p class="menu__dish">Sautéed seasonal vegetables, brown butter glaze</p>
+              <p class="menu__dish">Homemade sesame brioche, herby butter</p>
+            </section>
+            <section class="menu__course">
+              <h4>Mains</h4>
+              <p class="menu__dish">Chicken filets in a shallot and caper sauce, lemon spritz, microgreens</p>
+              <p class="menu__dish">Boeuf bourguignon, pearl onions, chimichurri on the side</p>
+            </section>
+            <section class="menu__course">
+              <h4>Dessert</h4>
+              <p class="menu__dish">Serve-yourself chocolate mousse, Chantilly cream</p>
+            </section>
           </article>
         </div>
       </div>

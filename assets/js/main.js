@@ -52,6 +52,30 @@
     a.addEventListener("click", closeNav);
   });
 
+  /* Sample menu tabs ------------------------------------------------------ */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".menu-tab"));
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  if (tabs.length) {
+    selectTab(tabs[0], false);
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { selectTab(tab, false); });
+      tab.addEventListener("keydown", function (e) {
+        var next = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
+        if (next === null) return;
+        e.preventDefault();
+        selectTab(tabs[(next + tabs.length) % tabs.length], true);
+      });
+    });
+  }
+
   /* Fade sections in ------------------------------------------------------ */
   var items = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
