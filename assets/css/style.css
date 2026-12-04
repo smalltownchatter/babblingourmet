@@ -838,4 +838,6 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
   .photo-row { grid-template-columns: 1fr 1fr; }
   .photo-row .img { height: auto; aspect-ratio: 4 / 5; }
   .photo-row:not(.photo-row--two) .img:nth-child(2) { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 3 / 2; }
+  .photo-row--two .img { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
 }
+.photo-row + .photo-row { margin-top: clamp(10px, 1.4vw, 18px); }
