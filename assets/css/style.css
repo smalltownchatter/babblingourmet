@@ -834,6 +834,7 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
 }
 .photo-row .img { height: clamp(260px, 30vw, 440px); }
 .photo-row--two { grid-template-columns: 1fr 1fr; }
+.photo-row--two .img { height: auto; aspect-ratio: 3 / 2; }
 @media (max-width: 700px) {
   .photo-row { grid-template-columns: 1fr 1fr; }
   .photo-row .img { height: auto; aspect-ratio: 4 / 5; }
