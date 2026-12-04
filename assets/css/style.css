@@ -890,3 +890,19 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
   .carousel__slide img { width: 100%; object-fit: cover; }
   .carousel__btn { width: 40px; height: 40px; }
 }
+
+/* Our Food: sample menus intro with a photo beside it */
+.img--3x4 { aspect-ratio: 3 / 4; }
+.menus-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+.menus-intro .section-head { margin-bottom: 0; }
+.menus-intro .img { max-width: 400px; width: 100%; justify-self: end; }
+@media (max-width: 760px) {
+  .menus-intro { grid-template-columns: minmax(0, 1fr); }
+  .menus-intro .img { justify-self: stretch; max-width: none; aspect-ratio: 1 / 1; }
+}
