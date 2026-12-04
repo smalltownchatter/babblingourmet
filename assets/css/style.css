@@ -842,3 +842,51 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
   .photo-row--two .img { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
 }
 .photo-row + .photo-row { margin-top: clamp(10px, 1.4vw, 18px); }
+
+/* Photo carousel: photos shown whole at one height, swipe or use the arrows */
+.carousel { position: relative; margin-top: clamp(36px, 5vw, 60px); }
+.carousel__track {
+  display: flex;
+  gap: clamp(10px, 1.4vw, 18px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 4px; }
+.carousel__slide {
+  flex: 0 0 auto;
+  margin: 0;
+  height: clamp(260px, 34vw, 460px);
+  scroll-snap-align: start;
+  background: var(--espresso-3);
+}
+.carousel__slide img { height: 100%; width: auto; max-width: none; display: block; }
+.carousel__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(35, 27, 22, 0.78);
+  color: var(--on-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s, background 0.2s;
+}
+.carousel__btn:hover { background: var(--oxblood); }
+.carousel__btn svg { width: 22px; height: 22px; }
+.carousel__btn--prev { left: 12px; }
+.carousel__btn--next { right: 12px; }
+.carousel__btn[disabled] { opacity: 0; pointer-events: none; }
+@media (max-width: 700px) {
+  .carousel__slide { height: 280px; max-width: 86vw; }
+  .carousel__slide img { width: 100%; object-fit: cover; }
+  .carousel__btn { width: 40px; height: 40px; }
+}
