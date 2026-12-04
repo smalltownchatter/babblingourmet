@@ -906,3 +906,48 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
   .menus-intro { grid-template-columns: minmax(0, 1fr); }
   .menus-intro .img { justify-self: stretch; max-width: none; aspect-ratio: 1 / 1; }
 }
+
+/* Our Space: photo-led page about the farmhouse and grounds */
+.hero--space .hero__img img { object-position: 50% 60%; }
+.hero--space::after {
+  background: linear-gradient(0deg, rgba(22, 16, 12, 0.82) 0%, rgba(22, 16, 12, 0.35) 45%, rgba(22, 16, 12, 0.1) 75%);
+}
+.space-text { max-width: 720px; margin: 0 auto; text-align: center; }
+.space-text .lead { font-size: 1.3rem; }
+.space-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(10px, 1.4vw, 18px);
+  margin-top: clamp(36px, 5vw, 60px);
+}
+.space-pair .img { height: clamp(320px, 42vw, 600px); }
+.space-wide { aspect-ratio: 16 / 9; max-height: 680px; width: 100%; }
+.space-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 6vw, 88px);
+  margin-top: clamp(36px, 5vw, 60px);
+}
+.space-columns h2 { font-size: clamp(1.75rem, 2.8vw, 2.3rem); }
+.grounds {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-rows: auto auto;
+  gap: clamp(10px, 1.4vw, 18px);
+  margin-top: clamp(36px, 5vw, 60px);
+}
+.grounds .img:nth-child(1) { aspect-ratio: 3 / 2; }
+.grounds .img:nth-child(2) { grid-row: span 2; }
+.grounds .img:nth-child(3) { aspect-ratio: 3 / 2; }
+.grounds .img:nth-child(4) { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+.grounds .img:nth-child(4) img { object-position: 50% 70%; }
+@media (max-width: 760px) {
+  .space-pair { grid-template-columns: minmax(0, 1fr); }
+  .space-pair .img { height: auto; aspect-ratio: 4 / 3; }
+  .space-pair .img:first-child { aspect-ratio: 4 / 5; }
+  .space-wide { aspect-ratio: 3 / 2; }
+  .space-columns { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .grounds { grid-template-columns: minmax(0, 1fr); }
+  .grounds .img:nth-child(n) { grid-column: auto; grid-row: auto; aspect-ratio: 3 / 2; }
+  .grounds .img:nth-child(2) { aspect-ratio: 4 / 5; }
+}
