@@ -28,7 +28,7 @@
   --wrap: 1200px;
   --gutter: clamp(20px, 5vw, 56px);
   --section: clamp(64px, 9vw, 120px);
-  --header-h: 84px;
+  --header-h: 112px;
 }
 
 *,
@@ -738,11 +738,12 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
 
 /* Logo and photo focus ------------------------------------------------------ */
 .brand { display: inline-flex; align-items: center; }
-.brand__logo { height: 64px; width: auto; }
+.brand__logo { height: 96px; width: auto; }
 .brand__logo--footer { height: 96px; }
 .img--top img { object-position: 50% 22%; }
 @media (max-width: 600px) {
-  .brand__logo { height: 54px; }
+  :root { --header-h: 92px; }
+  .brand__logo { height: 76px; }
 }
 .img--bottom img { object-position: 50% 82%; }
 
