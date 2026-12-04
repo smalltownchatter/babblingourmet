@@ -951,3 +951,5 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
   .grounds .img:nth-child(n) { grid-column: auto; grid-row: auto; aspect-ratio: 3 / 2; }
   .grounds .img:nth-child(2) { aspect-ratio: 4 / 5; }
 }
+.space-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
+@media (max-width: 760px) { .space-duo { grid-template-columns: minmax(0, 1fr); } }
