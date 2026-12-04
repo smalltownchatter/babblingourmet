@@ -951,3 +951,22 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
   .grounds .img:nth-child(n) { grid-column: auto; grid-row: auto; aspect-ratio: 3 / 2; }
   .grounds .img:nth-child(2) { aspect-ratio: 4 / 5; }
 }
+.space-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
+@media (max-width: 760px) { .space-duo { grid-template-columns: minmax(0, 1fr); } }
+.page-space { --section: clamp(44px, 5.5vw, 76px); }
+.page-space .space-duo, .page-space .grounds { margin-top: clamp(28px, 3.5vw, 44px); }
+.page-space .space-columns { margin-top: clamp(28px, 3.5vw, 44px); }
+.grounds__row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.667fr);
+  gap: clamp(10px, 1.4vw, 18px);
+}
+.grounds .grounds__row .img:nth-child(1) { grid-column: auto; aspect-ratio: 1.6 / 1; }
+.grounds .grounds__row .img:nth-child(2) { grid-row: auto; aspect-ratio: 2 / 3; }
+.grounds .grounds__row .img:nth-child(1) img { object-position: 50% 50%; }
+@media (max-width: 760px) {
+  .grounds__row { grid-template-columns: minmax(0, 1fr); }
+  .grounds .grounds__row .img:nth-child(1) { aspect-ratio: 3 / 2; }
+  .grounds .grounds__row .img:nth-child(2) { aspect-ratio: 4 / 5; }
+}
