@@ -1042,12 +1042,21 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
 .room-gallery__item--evergreen img { object-position: 35% 45%; }
 .room-gallery__item--sideboard img { object-position: 50% 55%; }
 .room-gallery__item--plates img { object-position: 45% 55%; }
-.room-gallery__item--mirror img { object-position: 30% 50%; }
+/* Five photos: lead with two stacked details, then two wider photos below */
+.room-gallery--five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.room-gallery--five .room-gallery__item { grid-column: span 2; }
+.room-gallery--five .room-gallery__item--lead { grid-column: 1 / 5; grid-row: 1 / 3; }
+.room-gallery--five .room-gallery__item--sideboard,
+.room-gallery--five .room-gallery__item--plates { grid-column: span 3; aspect-ratio: 2 / 1; }
 @media (max-width: 700px) {
   .room-gallery { grid-template-columns: 1fr 1fr; gap: 8px; }
   .room-gallery__item--lead { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 3 / 2; }
   .room-gallery__item--lead picture { position: static; }
   .room-gallery__item { aspect-ratio: 4 / 3; }
-  .room-gallery__item--ceiling,
-  .room-gallery__item--mirror { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  .room-gallery__item--ceiling { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  .room-gallery--five { grid-template-columns: 1fr 1fr; }
+  .room-gallery--five .room-gallery__item,
+  .room-gallery--five .room-gallery__item--sideboard,
+  .room-gallery--five .room-gallery__item--plates { grid-column: auto; aspect-ratio: 4 / 3; }
+  .room-gallery--five .room-gallery__item--lead { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 3 / 2; }
 }
