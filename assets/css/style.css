@@ -1010,18 +1010,10 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
 .buffet__item--veggie img { object-position: 40% 55%; }
 .buffet__item--soup img { object-position: 30% 50%; }
 .buffet__item--crostini img { object-position: 50% 45%; }
-.buffet__item figcaption {
-  margin-top: 12px;
-  font-family: var(--serif);
-  font-size: 1.15rem;
-  color: var(--ink);
-  text-align: center;
-}
 @media (max-width: 599px) {
   .food-feature__img { aspect-ratio: 4 / 3; }
-  .buffet__row { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .buffet__row { grid-template-columns: 1fr 1fr; gap: 12px; }
   .buffet__item:first-child { grid-column: 1 / -1; }
   .buffet__item:first-child img { aspect-ratio: 3 / 2; }
   .buffet__item:not(:first-child) img { aspect-ratio: 1 / 1; }
-  .buffet__item figcaption { font-size: 1.05rem; margin-top: 8px; }
-}
+  
