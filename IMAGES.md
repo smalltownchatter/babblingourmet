@@ -41,4 +41,6 @@ The Our Food page uses responsive copies (640/1024/1600 px, WebP with JPG fallba
 | `food-carrots-*` | Sliced carrots in a silver buffet pan.png |
 | `food-creamy-chicken-*` | Creamy Chicken Buffet in Natural Light.png |
 | `food-roast-beef-*` | Sliced roast meat in silver tray.png |
-| `food-soup-*` | soup photo (formerly gallery-dish.jpg); Our Food hero |
+| `food-soup-*` | soup photo (formerly gallery-dish.jpg) |
+| `food-crostini-*` | appetizers.jpg |
+| `food-veggie-platter-*` | DSC_2374.JPG |
