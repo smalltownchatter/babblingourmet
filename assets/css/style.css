@@ -1153,3 +1153,10 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
   .buffet__row--feature picture { height: auto; }
 }
 
+
+/* Our Space: lake sunset leads the Deck, Lake and Grounds photos */
+.grounds-lead { aspect-ratio: 21 / 9; margin: clamp(28px, 3.5vw, 44px) 0 0; }
+.grounds-lead picture { display: block; width: 100%; height: 100%; }
+.grounds-lead img { object-position: 50% 32%; }
+.page-space .grounds-lead + .grounds { margin-top: clamp(10px, 1.4vw, 18px); }
+@media (max-width: 760px) { .grounds-lead { aspect-ratio: 4 / 3; } }
