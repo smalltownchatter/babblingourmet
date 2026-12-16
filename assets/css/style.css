@@ -1047,7 +1047,7 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
 .room-gallery__item--lead picture { position: absolute; inset: 0; }
 .room-gallery__item--lead img { object-position: 50% 60%; }
 .room-gallery__item--frames img { object-position: 45% 40%; }
-.room-gallery__item--mirror img { object-position: 60% 50%; }
+.room-gallery__item--dinner img { object-position: 52% 62%; }
 .room-gallery__item--red img { object-position: 45% 65%; }
 .room-gallery__item--vase img { object-position: 40% 60%; }
 .room-gallery__item--ceiling img { object-position: 40% 70%; }
