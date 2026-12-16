@@ -1114,3 +1114,28 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
   .lightbox__btn--next { right: calc(50% - 60px); }
   .lightbox__img { max-height: calc(100vh - 180px); }
 }
+
+/* Buffet feature: roast leads, chicken and carrots stacked beside it */
+.buffet__row--feature {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+}
+.buffet__row--feature .buffet__item { min-height: 0; }
+.buffet__row--feature picture { height: 100%; }
+.buffet__row--feature img { aspect-ratio: auto; height: 100%; }
+.buffet__row--feature .buffet__item--roast { grid-row: 1 / 3; }
+.buffet__row--feature .buffet__item--roast img { aspect-ratio: 4 / 3; object-position: 45% 62%; }
+.buffet__row--feature .buffet__item--creamy img { object-position: 52% 55%; }
+.buffet__row--feature .buffet__item--carrots img { object-position: 45% 60%; }
+@media (max-width: 599px) {
+  .buffet__row--feature { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 10px; }
+  .buffet__row--feature .buffet__item--creamy { order: -1; grid-column: 1 / -1; }
+  .buffet__row--feature .buffet__item--roast { grid-row: auto; grid-column: auto; }
+  .buffet__row--feature .buffet__item img,
+  .buffet__row--feature .buffet__item:first-child img,
+  .buffet__row--feature .buffet__item:not(:first-child) img { aspect-ratio: 1 / 1; height: auto; }
+  .buffet__row--feature .buffet__item.buffet__item--creamy img { aspect-ratio: 3 / 2; }
+  .buffet__row--feature picture { height: auto; }
+}
+
