@@ -1161,21 +1161,32 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
 .page-space .grounds-lead + .grounds { margin-top: clamp(10px, 1.4vw, 18px); }
 @media (max-width: 760px) { .grounds-lead { aspect-ratio: 4 / 3; } }
 
-/* Our Space: plated or family-style, a pair under the Dining Room gallery */
-.dining-pair {
-  max-width: 1080px;
-  margin: 10px auto 0;
+/* Our Food: plated and family-style pair under the meal photo */
+.food-pair {
+  margin: 12px 0 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 10px;
   height: clamp(260px, 30vw, 380px);
 }
-.dining-pair__item { margin: 0; overflow: hidden; border-radius: 4px; background: var(--espresso-3); min-height: 0; }
-.dining-pair picture { display: block; width: 100%; height: 100%; }
-.dining-pair img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.dining-pair__item--family img { object-position: 50% 62%; }
-.dining-pair__item--plated img { object-position: 40% 60%; }
+.food-pair__item { margin: 0; overflow: hidden; border-radius: 4px; background: var(--espresso-3); min-height: 0; }
+.food-pair picture { display: block; width: 100%; height: 100%; }
+.food-pair img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.food-pair__item--family img { object-position: 50% 62%; }
+.food-pair__item--plated img { object-position: 40% 60%; }
 @media (max-width: 700px) {
-  .dining-pair { grid-template-columns: 1fr 1fr; height: auto; gap: 8px; margin-top: 8px; }
-  .dining-pair__item { aspect-ratio: 4 / 5; }
+  .food-pair { grid-template-columns: 1fr 1fr; height: auto; gap: 8px; margin-top: 8px; }
+  .food-pair__item { aspect-ratio: 4 / 5; }
+}
+
+/* Our Food: four starters in one row (two by two on phones) */
+.buffet__row--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.buffet__item--buns img { object-position: 50% 50%; }
+@media (max-width: 760px) {
+  .buffet__row--four { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .buffet__row--four .buffet__item,
+  .buffet__row--four .buffet__item:first-child { grid-column: auto; }
+  .buffet__row--four .buffet__item img,
+  .buffet__row--four .buffet__item:first-child img,
+  .buffet__row--four .buffet__item:not(:first-child) img { aspect-ratio: 1 / 1; }
 }
