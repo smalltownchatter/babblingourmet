@@ -1004,7 +1004,7 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
   border-radius: 4px;
   background: var(--espresso-3);
 }
-.buffet__item--creamy img { object-position: 62% 62%; }
+.buffet__item--creamy img { object-position: 50% 55%; }
 .buffet__item--roast img  { object-position: 45% 58%; }
 .buffet__item--carrots img { object-position: 42% 55%; }
 .buffet__item--veggie img { object-position: 40% 55%; }
