@@ -97,7 +97,7 @@
   var preset = new URLSearchParams(window.location.search).get("experience");
   var experiences = {
     "private-chef": "Private Chef Experience",
-    "farmhouse": "Farmhouse Dining and Celebrations",
+    "farmhouse": "In-House Dining and Celebrations",
     "event-catering": "Event Catering"
   };
 
