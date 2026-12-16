@@ -1016,4 +1016,25 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
   .buffet__item:first-child { grid-column: 1 / -1; }
   .buffet__item:first-child img { aspect-ratio: 3 / 2; }
   .buffet__item:not(:first-child) img { aspect-ratio: 1 / 1; }
-  
+}
+
+/* Our Space: Bistro collage, one room overview with two stacked details */
+.bistro-collage {
+  max-width: 1080px;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  aspect-ratio: 1080 / 450;
+}
+.bistro-collage figure { margin: 0; overflow: hidden; border-radius: 4px; background: var(--espresso-3); min-height: 0; }
+.bistro-collage picture { display: block; width: 100%; height: 100%; }
+.bistro-collage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bistro-collage__main { grid-row: 1 / 3; }
+.bistro-collage__main img { object-position: 45% 60%; }
+@media (max-width: 700px) {
+  .bistro-collage { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; aspect-ratio: auto; gap: 8px; }
+  .bistro-collage__main { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 3 / 2; }
+  .bistro-collage__detail { aspect-ratio: 4 / 3; }
+}
