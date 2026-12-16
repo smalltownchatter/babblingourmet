@@ -34,15 +34,13 @@ Also worth adding later: one or two genuine client testimonials (with the client
 
 ## Our Food gallery (`assets/img/food/`)
 
-The Our Food hero and gallery use responsive copies (640/1024/1600 px, WebP with JPG fallback) made from Chelsea's "Best photos / Food" folder. The originals stay in that folder untouched.
+The Our Food gallery uses responsive copies (640/1024/1600 px, WebP with JPG fallback) made from Chelsea's "Best photos / Food" folder. The originals stay in that folder untouched.
 
 | Web file | Source photo |
 | --- | --- |
-| `food-hero-canapes-*` | appetizers.jpg |
+| `food-crostini-*` | appetizers.jpg |
 | `food-plated-candlelit-*` | Candlelit Comfort Dinner.png |
-| `food-caesar-*` | Fresh Caesar salad, naturally lit.png |
 | `food-carrots-*` | Sliced carrots in a silver buffet pan.png |
 | `food-veggie-platter-*` | DSC_2374.JPG |
-| `food-buffet-table-*` | DSC_2968.JPG |
-| `food-rolls-*` | Golden Rolls with Butter in Silver Bowls.png |
+| `food-creamy-chicken-*` | Creamy Chicken Buffet in Natural Light.png |
 | `food-roast-beef-*` | Sliced roast meat in silver tray.png |
