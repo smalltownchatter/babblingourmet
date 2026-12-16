@@ -1018,29 +1018,36 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
   .buffet__item:not(:first-child) img { aspect-ratio: 1 / 1; }
 }
 
-/* Our Space: Bistro gallery, the room first, then its details */
-.bistro-gallery {
+/* Our Space: room galleries (Bistro, Dining Room), the room first, then its details */
+.room-gallery {
   max-width: 1080px;
   margin: clamp(28px, 3.5vw, 44px) auto 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
-.bistro-gallery__item { margin: 0; overflow: hidden; border-radius: 4px; background: var(--espresso-3); aspect-ratio: 3 / 2; min-height: 0; }
-.bistro-gallery picture { display: block; width: 100%; height: 100%; }
-.bistro-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.bistro-gallery__item--lead { grid-column: 1 / 3; grid-row: 1 / 3; aspect-ratio: auto; position: relative; }
-.bistro-gallery__item--lead picture { position: absolute; inset: 0; }
-.bistro-gallery__item--lead img { object-position: 50% 60%; }
-.bistro-gallery__item--frames img { object-position: 45% 40%; }
-.bistro-gallery__item--mirror img { object-position: 60% 50%; }
-.bistro-gallery__item--red img { object-position: 45% 65%; }
-.bistro-gallery__item--vase img { object-position: 40% 60%; }
-.bistro-gallery__item--ceiling img { object-position: 40% 70%; }
+.room-gallery__item { margin: 0; overflow: hidden; border-radius: 4px; background: var(--espresso-3); aspect-ratio: 3 / 2; min-height: 0; }
+.room-gallery picture { display: block; width: 100%; height: 100%; }
+.room-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.room-gallery__item--lead { grid-column: 1 / 3; grid-row: 1 / 3; aspect-ratio: auto; position: relative; }
+.room-gallery__item--lead picture { position: absolute; inset: 0; }
+.room-gallery__item--lead img { object-position: 50% 60%; }
+.room-gallery__item--frames img { object-position: 45% 40%; }
+.room-gallery__item--mirror img { object-position: 60% 50%; }
+.room-gallery__item--red img { object-position: 45% 65%; }
+.room-gallery__item--vase img { object-position: 40% 60%; }
+.room-gallery__item--ceiling img { object-position: 40% 70%; }
+.room-gallery__item--lead img { object-position: 50% 55%; }
+.room-gallery__item--silver img { object-position: 40% 60%; }
+.room-gallery__item--evergreen img { object-position: 35% 45%; }
+.room-gallery__item--sideboard img { object-position: 50% 55%; }
+.room-gallery__item--plates img { object-position: 45% 55%; }
+.room-gallery__item--mirror img { object-position: 30% 50%; }
 @media (max-width: 700px) {
-  .bistro-gallery { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .bistro-gallery__item--lead { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 3 / 2; }
-  .bistro-gallery__item--lead picture { position: static; }
-  .bistro-gallery__item { aspect-ratio: 4 / 3; }
-  .bistro-gallery__item--ceiling { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  .room-gallery { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .room-gallery__item--lead { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 3 / 2; }
+  .room-gallery__item--lead picture { position: static; }
+  .room-gallery__item { aspect-ratio: 4 / 3; }
+  .room-gallery__item--ceiling,
+  .room-gallery__item--mirror { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
 }
