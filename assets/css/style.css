@@ -1211,3 +1211,16 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
     -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 30%); mask-image: linear-gradient(0deg, transparent 0%, #000 30%);
   }
 }
+
+/* Our Food: buffet photos on a candlelit dark band */
+.buffet-band { position: relative; overflow: hidden; }
+.buffet-band::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 55% at 50% 58%, rgba(196, 132, 72, 0.16), rgba(196, 132, 72, 0) 70%);
+}
+.buffet-band .wrap { position: relative; }
+.buffet-band .buffet { margin-top: 0; }
+.buffet-band .buffet__item { overflow: hidden; border-radius: 4px; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7); }
+.buffet-band .buffet__item img { border-radius: 0; transition: transform 0.9s ease; cursor: zoom-in; }
+.buffet-band .buffet__item:hover img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .buffet-band .buffet__item:hover img { transform: none; } }
