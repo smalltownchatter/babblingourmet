@@ -1080,3 +1080,37 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
   .room-gallery--five .room-gallery__item--plates { grid-column: auto; aspect-ratio: 4 / 3; }
   .room-gallery--five .room-gallery__item--lead { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 3 / 2; }
 }
+
+/* Photo lightbox ------------------------------------------------------------ */
+[data-lightbox] figure { cursor: zoom-in; }
+[data-lightbox] figure img { transition: transform 0.5s ease; }
+[data-lightbox] figure:hover img { transform: scale(1.02); }
+[data-lightbox] figure:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 3px; }
+.lightbox-open, .lightbox-open body { overflow: hidden; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; align-items: center;
+  background: rgba(22, 16, 12, 0.94);
+  padding: clamp(16px, 3vw, 40px) clamp(8px, 2vw, 24px);
+}
+.lightbox[hidden] { display: none; }
+.lightbox__figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; }
+.lightbox__img { max-width: 100%; max-height: calc(100vh - 120px); width: auto; height: auto; border-radius: 4px; box-shadow: 0 10px 40px rgba(0,0,0,0.4); }
+.lightbox__count { color: var(--on-dark-soft); font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.lightbox__btn, .lightbox__close {
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border: 1px solid var(--line-dark); border-radius: 50%;
+  background: rgba(35, 27, 22, 0.6); color: var(--on-dark); cursor: pointer;
+}
+.lightbox__btn:hover, .lightbox__close:hover { background: var(--oxblood); border-color: var(--oxblood); }
+.lightbox__btn svg, .lightbox__close svg { width: 22px; height: 22px; }
+.lightbox__btn--prev { justify-self: start; }
+.lightbox__btn--next { justify-self: end; }
+.lightbox__close { position: absolute; top: clamp(12px, 2vw, 24px); right: clamp(12px, 2vw, 24px); }
+@media (max-width: 700px) {
+  .lightbox { grid-template-columns: minmax(0, 1fr); padding: 64px 8px 80px; }
+  .lightbox__btn { position: absolute; bottom: 20px; }
+  .lightbox__btn--prev { left: calc(50% - 60px); }
+  .lightbox__btn--next { right: calc(50% - 60px); }
+  .lightbox__img { max-height: calc(100vh - 180px); }
+}

@@ -186,6 +186,97 @@
     update();
   });
 
+  /* Photo lightbox for the room galleries ------------------------------- */
+  var galleries = document.querySelectorAll("[data-lightbox]");
+  if (galleries.length) {
+    var box = document.createElement("div");
+    box.className = "lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Photo viewer");
+    box.hidden = true;
+    box.innerHTML =
+      '<button class="lightbox__close" type="button" aria-label="Close photo viewer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<button class="lightbox__btn lightbox__btn--prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<figure class="lightbox__figure"><img class="lightbox__img" alt=""><figcaption class="lightbox__count" aria-live="polite"></figcaption></figure>' +
+      '<button class="lightbox__btn lightbox__btn--next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>';
+    document.body.appendChild(box);
+    var lbImg = box.querySelector(".lightbox__img");
+    var lbCount = box.querySelector(".lightbox__count");
+    var lbPrev = box.querySelector(".lightbox__btn--prev");
+    var lbNext = box.querySelector(".lightbox__btn--next");
+    var lbClose = box.querySelector(".lightbox__close");
+    var current = [], index = 0, opener = null;
+
+    function largest(img) {
+      var pic = img.closest("picture");
+      var src = pic && pic.querySelector("source");
+      var set = (src && src.getAttribute("srcset")) || img.getAttribute("srcset");
+      if (!set) return img.currentSrc || img.src;
+      var parts = set.split(",").map(function (s) { return s.trim().split(/\s+/); });
+      parts.sort(function (a, b) { return parseInt(b[1], 10) - parseInt(a[1], 10); });
+      return parts[0][0];
+    }
+    function show(i) {
+      index = (i + current.length) % current.length;
+      var img = current[index];
+      lbImg.src = largest(img);
+      lbImg.alt = img.alt;
+      lbCount.textContent = (index + 1) + " of " + current.length;
+    }
+    function open(list, i, from) {
+      current = list; opener = from;
+      show(i);
+      box.hidden = false;
+      document.documentElement.classList.add("lightbox-open");
+      lbClose.focus();
+    }
+    function close() {
+      box.hidden = true;
+      document.documentElement.classList.remove("lightbox-open");
+      lbImg.removeAttribute("src");
+      if (opener) opener.focus();
+    }
+    lbPrev.addEventListener("click", function () { show(index - 1); });
+    lbNext.addEventListener("click", function () { show(index + 1); });
+    lbClose.addEventListener("click", close);
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (box.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(index + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); }
+      else if (e.key === "Tab") {
+        var f = [lbClose, lbPrev, lbNext];
+        var at = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(at + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+      }
+    });
+    var startX = null;
+    box.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+
+    galleries.forEach(function (gallery) {
+      var figs = Array.prototype.slice.call(gallery.querySelectorAll("figure"));
+      var imgs = figs.map(function (f) { return f.querySelector("img"); });
+      figs.forEach(function (fig, i) {
+        fig.setAttribute("tabindex", "0");
+        fig.setAttribute("role", "button");
+        fig.setAttribute("aria-label", "View larger: " + imgs[i].alt);
+        fig.addEventListener("click", function () { open(imgs, i, fig); });
+        fig.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(imgs, i, fig); }
+        });
+      });
+    });
+  }
+
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 })();
