@@ -1224,3 +1224,13 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
 .buffet-band .buffet__item img { border-radius: 0; transition: transform 0.9s ease; cursor: zoom-in; }
 .buffet-band .buffet__item:hover img { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) { .buffet-band .buffet__item:hover img { transform: none; } }
+
+/* Our Food: starters as a larger 2x2 grid, clickable */
+@media (min-width: 761px) {
+  .buffet__row--four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+  .buffet__row--four .buffet__item img { aspect-ratio: 3 / 2; }
+}
+.buffet__row--four .buffet__item { overflow: hidden; border-radius: 4px; }
+.buffet__row--four .buffet__item img { border-radius: 0; cursor: zoom-in; transition: transform 0.9s ease; }
+.buffet__row--four .buffet__item:hover img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .buffet__row--four .buffet__item:hover img { transform: none; } }
