@@ -974,47 +974,66 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
 /* Our Food: editorial photo gallery ---------------------------------------- */
 .img picture { display: block; width: 100%; height: 100%; }
 
-.food-gallery {
+/* Food story: copy with photos layered around it */
+.food-story {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-rows: clamp(48px, 7.6vw, 92px);
-  gap: clamp(10px, 1.4vw, 16px);
-  margin-top: clamp(40px, 6vw, 72px);
+  column-gap: clamp(16px, 2.4vw, 32px);
+  align-items: start;
 }
-.food-gallery__item {
-  margin: 0;
-  overflow: hidden;
-  border-radius: 4px;
-  background: var(--espresso-3);
+.food-story__img { margin: 0; overflow: hidden; border-radius: 4px; background: var(--espresso-3); }
+.food-story__img picture { display: block; width: 100%; height: 100%; }
+.food-story__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.food-story__text { grid-column: 1 / 6; grid-row: 1; align-self: center; padding-right: clamp(0px, 2vw, 24px); }
+.food-story__main { grid-column: 6 / 13; grid-row: 1; aspect-ratio: 3 / 2; }
+.food-story__main img { object-position: 45% 60%; }
+.food-story__soup { grid-column: 2 / 5; grid-row: 2; aspect-ratio: 4 / 5; margin-top: clamp(36px, 5vw, 72px); }
+.food-story__crostini {
+  grid-column: 9 / 13; grid-row: 2; aspect-ratio: 4 / 3;
+  margin-top: clamp(-120px, -8vw, -60px); margin-right: clamp(-48px, -3vw, 0px);
+  outline: 10px solid var(--ivory);
+  position: relative; z-index: 1;
 }
-.food-gallery__item picture { display: block; width: 100%; height: 100%; }
-.food-gallery__item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-.food-gallery__item--feature  { grid-column: 1 / 9;  grid-row: 1 / 6; }
-.food-gallery__item--crostini { grid-column: 9 / 13; grid-row: 1 / 4; }
-.food-gallery__item--carrots  { grid-column: 9 / 13; grid-row: 4 / 6; }
-.food-gallery__item--veggie   { grid-column: 1 / 5;  grid-row: 6 / 9; }
-.food-gallery__item--roast    { grid-column: 1 / 5;  grid-row: 9 / 11; }
-.food-gallery__item--chicken  { grid-column: 5 / 13; grid-row: 6 / 11; }
-
-.food-gallery__item--feature img  { object-position: 45% 60%; }
-.food-gallery__item--crostini img { object-position: 50% 45%; }
-.food-gallery__item--carrots img  { object-position: 40% 55%; }
-.food-gallery__item--veggie img   { object-position: 40% 55%; }
-.food-gallery__item--roast img    { object-position: 45% 55%; }
-.food-gallery__item--chicken img  { object-position: 60% 60%; }
+.food-story__crostini img { object-position: 50% 45%; }
+.food-story__carrots { grid-column: 5 / 8; grid-row: 2; aspect-ratio: 1 / 1; margin-top: clamp(110px, 12vw, 170px); }
+.food-story__carrots img { object-position: 40% 55%; }
 
 @media (max-width: 760px) {
-  .food-gallery {
-    grid-template-columns: 1fr 1fr;
-    grid-auto-rows: auto;
-    grid-auto-flow: row dense;
-  }
-  .food-gallery > .food-gallery__item { grid-column: auto; grid-row: auto; aspect-ratio: 4 / 5; }
-  .food-gallery > .food-gallery__item--feature,
-  .food-gallery > .food-gallery__item--chicken { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  .food-story { grid-template-columns: 1fr 1fr; row-gap: 0; }
+  .food-story__text { grid-column: 1 / -1; grid-row: auto; padding: 0; margin-bottom: 28px; }
+  .food-story__main { grid-column: 1 / -1; grid-row: auto; }
+  .food-story__crostini { grid-column: 2 / 3; grid-row: auto; margin-top: -48px; margin-right: 0; outline-width: 6px; }
+  .food-story__soup { grid-column: 1 / 2; grid-row: auto; margin-top: 20px; order: 5; }
+  .food-story__carrots { grid-column: 2 / 3; grid-row: auto; margin-top: 52px; order: 6; aspect-ratio: 4 / 5; }
 }
-@media (max-width: 359px) {
-  .food-gallery { grid-template-columns: minmax(0, 1fr); }
-  .food-gallery > .food-gallery__item { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+
+/* Sample menus: photos set in the margins beside the menu card */
+.menu-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 640px) minmax(0, 1fr);
+  gap: clamp(28px, 3vw, 44px);
+  align-items: start;
+  width: min(1320px, 100vw - 112px);
+  margin-left: calc(50% - min(660px, 50vw - 56px));
+}
+.menu-stage .menu-book { max-width: none; margin: 0; }
+.menu-stage__side { display: grid; gap: clamp(20px, 2.4vw, 32px); }
+.menu-stage__side--left { padding-top: clamp(40px, 5vw, 80px); }
+.menu-stage__side--right { padding-top: clamp(160px, 18vw, 260px); }
+.menu-stage__img { margin: 0; overflow: hidden; border-radius: 4px; background: var(--espresso-3); aspect-ratio: 4 / 5; }
+.menu-stage__img picture { display: block; width: 100%; height: 100%; }
+.menu-stage__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.menu-stage__img--chicken img { object-position: 72% 65%; }
+.menu-stage__img--roast { aspect-ratio: 1 / 1; width: 80%; justify-self: end; }
+.menu-stage__img--roast img { object-position: 40% 60%; }
+.menu-stage__img--veggie img { object-position: 38% 55%; }
+
+@media (max-width: 1199px) {
+  .menu-stage { grid-template-columns: 1fr 1fr; gap: 14px; width: auto; margin-left: 0; }
+  .menu-stage .menu-book { grid-column: 1 / -1; grid-row: 1; margin-bottom: clamp(28px, 5vw, 44px); }
+  .menu-stage__side { display: contents; }
+  .menu-stage__img--chicken { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  .menu-stage__img--roast { width: auto; aspect-ratio: 4 / 5; }
+  .menu-stage__img--veggie { aspect-ratio: 4 / 5; grid-row: 3; grid-column: 2; }
+  .menu-stage__img--roast { grid-row: 3; grid-column: 1; }
 }
