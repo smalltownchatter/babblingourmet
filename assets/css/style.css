@@ -1234,3 +1234,21 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
 .buffet__row--four .buffet__item img { border-radius: 0; cursor: zoom-in; transition: transform 0.9s ease; }
 .buffet__row--four .buffet__item:hover img { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) { .buffet__row--four .buffet__item:hover img { transform: none; } }
+
+/* Privacy policy */
+.policy { padding: clamp(48px, 7vw, 88px) 0 var(--section); }
+.policy h2 {
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  margin: clamp(40px, 5vw, 56px) 0 0.6em;
+}
+.policy h2::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 1px;
+  background: var(--oxblood);
+  margin-bottom: 1rem;
+}
+.policy ul { padding-left: 1.2em; }
+.policy li + li { margin-top: 0.4em; }
+.form__privacy { grid-column: 1 / -1; font-size: 0.95rem; color: var(--ink-soft); margin: -6px 0 0; }
