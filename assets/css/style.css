@@ -1252,3 +1252,4 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.75rem); }
 .policy ul { padding-left: 1.2em; }
 .policy li + li { margin-top: 0.4em; }
 .form__privacy { grid-column: 1 / -1; font-size: 0.95rem; color: var(--ink-soft); margin: -6px 0 0; }
+.footer-credit { margin: 8px 0 0; font-size: 0.85rem; color: rgba(217, 207, 193, 0.6); }
